@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transcendental Equations & Newton-Raphson Method</title>
+
+<style>
+:root{
+    --primary:#2E86C1;
+    --secondary:#48C9B0;
+    --accent:#F4D03F;
+    --dark:#1B2631;
+    --light:#F8F9F9;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+header{
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(8px);
+    padding: 20px;
+    text-align: center;
+    color: white;
+}
+
+header h1{
+    font-size: 2.5rem;
+}
+
+section{
+    background: white;
+    margin: 40px auto;
+    padding: 40px;
+    width: 85%;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.example{
+    background: var(--light);
+    padding: 20px;
+    border-left: 6px solid var(--accent);
+    margin-top: 15px;
+    border-radius: 10px;
+}
+
+.highlight{
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+ul{
+    margin-left: 20px;
+}
+
+.calculator{
+    margin-top: 20px;
+}
+
+input, button{
+    padding: 10px;
+    margin: 10px 5px;
+    border-radius: 8px;
+    border: none;
+}
+
+input{
+    width: 200px;
+    border: 1px solid #ccc;
+}
+
+button{
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    background: var(--secondary);
+}
+
+footer{
+    text-align: center;
+    padding: 20px;
+    color: white;
+}
+
+@media(max-width:768px){
+    section{
+        width: 95%;
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Transcendental Equations</h1>
+    <p>Understanding and Solving using Newton–Raphson Method</p>
+</header>
+
+<section>
+    <h2>What is a Transcendental Equation?</h2>
+    <p>
+        A <span class="highlight">transcendental equation</span> is an equation that contains 
+        transcendental functions such as exponential, logarithmic, trigonometric, or other non-algebraic functions.
+    </p>
+
+    <div class="example">
+        <h3>Example:</h3>
+        <p>e<sup>x</sup> = 3x</p>
+        <p>This equation cannot be solved using simple algebraic methods because it contains an exponential function.</p>
+    </div>
+
+    <p>
+        Such equations generally do not have exact closed-form solutions and must be solved using 
+        <span class="highlight">numerical methods</span>.
+    </p>
+</section>
+
+<section>
+    <h2>Newton–Raphson Method</h2>
+    <p>
+        The Newton–Raphson method is a powerful numerical technique used to find approximate roots of equations.
+    </p>
+
+    <h3>Formula</h3>
+    <p>
+        xₙ₊₁ = xₙ - f(xₙ) / f'(xₙ)
+    </p>
+
+    <h3>Steps:</h3>
+    <ul>
+        <li>Choose an initial guess x₀</li>
+        <li>Compute f(x₀) and f'(x₀)</li>
+        <li>Apply the formula to get next approximation</li>
+        <li>Repeat until desired accuracy</li>
+    </ul>
+
+    <div class="example">
+        <h3>Example 1:</h3>
+        <p>Solve: e<sup>x</sup> - 3x = 0</p>
+        <p>f(x) = e<sup>x</sup> - 3x</p>
+        <p>f'(x) = e<sup>x</sup> - 3</p>
+        <p>Using x₀ = 1, we iterate until convergence.</p>
+    </div>
+
+    <div class="example">
+        <h3>Example 2:</h3>
+        <p>Solve: x cos(x) - 1 = 0</p>
+        <p>f(x) = x cos(x) - 1</p>
+        <p>f'(x) = cos(x) - x sin(x)</p>
+    </div>
+
+    <div class="example">
+        <h3>Example 3:</h3>
+        <p>Solve: ln(x) + x = 3</p>
+        <p>Rewrite as: f(x) = ln(x) + x - 3</p>
+        <p>f'(x) = 1/x + 1</p>
+    </div>
+</section>
+
+<section>
+    <h2>Newton–Raphson Calculator</h2>
+    <p>Try solving: f(x) = e<sup>x</sup> - 3x</p>
+
+    <div class="calculator">
+        <input type="number" id="initialGuess" placeholder="Enter Initial Guess">
+        <button onclick="newtonRaphson()">Calculate Root</button>
+        <p id="result"></p>
+    </div>
+</section>
+
+<footer>
+    made by ayush ; )
+</footer>
+
+<script>
+function f(x){
+    return Math.exp(x) - 3*x;
+}
+
+function df(x){
+    return Math.exp(x) - 3;
+}
+
+function newtonRaphson(){
+    let x = parseFloat(document.getElementById("initialGuess").value);
+    let tolerance = 0.000001;
+    let maxIterations = 100;
+    let i = 0;
+
+    if(isNaN(x)){
+        document.getElementById("result").innerHTML = "Please enter a valid number.";
+        return;
+    }
+
+    while(i < maxIterations){
+        let x1 = x - f(x)/df(x);
+        if(Math.abs(x1 - x) < tolerance){
+            document.getElementById("result").innerHTML = 
+                "Root ≈ " + x1.toFixed(6) + " (after " + (i+1) + " iterations)";
+            return;
+        }
+        x = x1;
+        i++;
+    }
+
+    document.getElementById("result").innerHTML = 
+        "Did not converge. Try a different initial guess.";
+}
+</script>
+
+</body>
+</html>
